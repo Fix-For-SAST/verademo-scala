@@ -1,5 +1,6 @@
 import javax.servlet.http.{HttpServletRequest, HttpServletResponse}
 import java.io.PrintWriter
+import org.owasp.encoder.Encode
 
 object WebController {
   
@@ -15,7 +16,8 @@ object WebController {
     writer.println("<h1>User Profile</h1>")
     
     if (username != null) {
-      writer.println("<p>Username: " + username + "</p>")
+      val encodedUsername = Encode.forHtml(username)
+      writer.println("<p>Username: " + encodedUsername + "</p>")
     }
     
     writer.println("</body>")
